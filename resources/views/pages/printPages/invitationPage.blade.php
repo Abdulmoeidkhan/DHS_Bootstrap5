@@ -2,37 +2,76 @@
 @section("content")
 <style>
     @media print {
-        .btn-contain {
-            display: none;
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
         }
 
-        .app-header {
-            display: none;
+        .btn-contain,
+        .print-hide-br {
+            display: none !important;
+        }
+
+        .app-header,
+        .left-sidebar {
+            display: none !important;
+        }
+
+        .page-wrapper,
+        .body-wrapper,
+        .container-fluid {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
         }
 
         .container-fluid {
-            font-size: 14px;
+            font-size: 12px;
+            line-height: 1.35;
             font-family: Arial, Helvetica, sans-serif;
             text-align: justify;
         }
 
-        .container-fluid {
-            margin-top: -40px;
-            padding-left: 0px;
+        .container-fluid h4 {
+            font-size: 15px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .container-fluid h5 {
+            font-size: 13px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .container-fluid p,
+        .container-fluid ol {
+            margin-bottom: 6px !important;
         }
 
         .logo-class {
-            width: 120px;
-            height: 120px;
+            width: 110px !important;
+            height: 110px !important;
+            object-fit: contain;
+        }
+
+        .qr-class {
+            width: 85px !important;
+            height: 85px !important;
+        }
+
+        .logostrip-class {
+            width: 75% !important;
+            max-height: 90px !important;
+            height: auto !important;
+            object-fit: contain;
         }
 
         .container-mine {
             display: flex;
             justify-content: space-around;
             text-align: center;
-            margin: 10px 0px;
+            margin: 6px 0px;
         }
-
     }
 
     .container-mine {
@@ -119,29 +158,33 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
             </p>
         </div>
     </div>
-    <br />
-    <br />
+    <br class="print-hide-br" />
+    <br class="print-hide-br" />
     <div class="row container-first-intro-child" style="padding-left:2rem;">
         <div class="col-lg-4 col-md-4 col-sm-12 d-flex align-items-center">
             <img src="{{asset('images/icons/pimec-2027.png')}}" width="200px" height="200px" class="logo-class"
                 alt="Partners LOGO" />
         </div>
-        <div class="col-lg-8 col-md-8 col-sm-12 d-flex align-items-center">
-            <div style="font-weight: 600; text-decoration:underline; font-size: 18px; text-align:center; padding-top: 30px;"
-                class="d-flex align-items-center">ONLINE REGISTRATION OF DELEGATION</div>
+        <div class="col-lg-8 col-md-8 col-sm-12 d-flex flex-column justify-content-center align-items-center">
+            <div style="font-weight: 600; text-decoration:underline; font-size: 18px; text-align:center; padding-top: 20px;">
+                ONLINE REGISTRATION OF OFFICIAL DELEGATION
+            </div>
+            <div style="font-weight: 600; font-size: 14px; text-align:center; margin-top: 4px;">
+                PIMEC 2027 | 15–18 November 2027 | Karachi Expo Centre, Pakistan
+            </div>
         </div>
     </div>
     <br />
     <div class="row container-first-child">
         <div class="col-md-12 parent-print-program d-print-inline">
             <div>
-                <h4 class="text-capitalize" style="font-weight: 600; padding-left:2rem">Honorable
+                <h4 class="text-capitalize" style="font-weight: 600; padding-left:2rem">Honourable
                     @if($guest)
                     @if($renderRank)
                     {{$renderRank->ranks_name}}
                     @endif
-                    {{$guest->first_Name}} {{$guest->last_Name}}
-                    @endif,
+                    {{$guest->first_Name}} {{$guest->last_Name}}@if(!empty($guest->designation)), {{$guest->designation}}@endif
+                    @endif
                 </h4>
                 <h5 class="text-capitalize" style="font-weight: 600; padding-left:2rem">
                     Country : {{$delegation->country}}
@@ -149,37 +192,40 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
                 <h5 class="text-capitalize" style="font-weight: 600; padding-left:2rem">
                     Invited By : {{$delegate->invitedByDesignation->vips_designation}}
                 </h5>
-                <p style="padding-left:2rem;text-indent:2rem;">The Pakistan International Maritime Expo & Conference
-                    (PIMEC) team welcome
-                    you for the International Defence Exhibition and Seminar PIMEC 2027. Please confirm your attendance
-                    by creating account / Login ID on our Online Delegation System at <b><a
-                            href="https://delegation.pimec.gov.pk" target="_blank">www.delegation.pimec.gov.pk</a></b>.
-                    Your Portal Activation Code is <b> ( {{$delegation->delegationCode}} )</b>.</p>
-                <div class="container-mine">
-                    {{-- <div style="font-weight:bolder; padding-left:8rem;"><br />Activation Code
-                        <br /><br /><b>{{$delegation->delegationCode}}</b>
-                </div> --}}
-                {{-- <div style="padding-right:8rem"><img src="{{asset('images/primary_QR.png')}}" width="100px"
-                height="100px" />
-            </div> --}}
-        </div>
-        <!-- <p style="text-align:center; font-size:12px;">(In case of login/ signup issue please contact on <a
-                        href="mailto:support@badarexpo.com">support@badarexpo.com</a> or Whatsapp <b><a
-                            href="tel:+923000204623">+92-300-0204623</a></b>)</p> -->
-        <p style="padding-left:2rem; text-indent:2rem;">
-            {{config('localvariables.para4')}}
+                <p style="padding-left:2rem; margin-top: 10px;">
+                    <strong>We are pleased to welcome you to the 3rd Pakistan International Maritime Expo &amp; Conference (PIMEC 2027).</strong>
+                </p>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 2rem; padding-right: 2rem;">
+                    <div style="flex: 1; padding-right: 15px;">
+                        <p style="margin-bottom: 6px;">
+                            <strong>To confirm your delegation participation, please create your account on the PIMEC Online Delegation Management System using the following details:</strong>
+                        </p>
+                        <p style="margin-bottom: 4px;">
+                            <strong>Registration Portal:</strong> <a href="http://delegation.pimec.gov.pk/" target="_blank">www.delegation.pimec.gov.pk</a>
+                        </p>
+                        <p style="margin-bottom: 6px;">
+                            <strong>Unique Activation Code:</strong> <b>{{$delegation->delegationCode}}</b>
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="{{asset('images/icons/delegation_qr.png')}}" width="95px" height="95px" class="qr-class" alt="QR Code" />
+                    </div>
+                </div>
+        <p style="padding-left:2rem; margin-top: 6px;">
+            The system facilitates delegation registration and coordination of the following services, as applicable:
         </p>
         <div style="padding-left:2rem;">
             <ol>
-                <li>{{config('localvariables.li1')}}</li>
-                <li>{{config('localvariables.li2')}}</li>
-                <li>{{config('localvariables.li3')}}</li>
-                <li>{{config('localvariables.li4')}}</li>
-                <li>{{config('localvariables.li5')}}</li>
-                <li>{{config('localvariables.li6')}}</li>
-                <li>{{config('localvariables.li7')}}</li>
+                <li>Visa documentation as per Government of Pakistan policy.</li>
+                <li>Arrival/departure arrangements.</li>
+                <li>Accommodation, local transportation / hospitality coordination for venue and official visits.</li>
+                <li>Liaison, interpretation and scheduling of official meetings.</li>
+                <li>Registration for PIMEC activities and issuance of e-badges.</li>
             </ol>
         </div>
+        <p style="padding-left:2rem;">
+            Please complete your registration through the portal to enable timely processing of the applicable arrangements.
+        </p>
     </div>
 </div>
 </div>
@@ -220,14 +266,16 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
                         Contact Information:
                     </li>
                     <li class="list-group-item">
-                        Joint PIMEC Cell
+                        PIMEC Field Office
                     </li>
                     <li class="list-group-item">
                         Address : 9 Liaquat barracks HQs, COMKAR
                         <br />
                         Phone : +92 21-48502801-2
                         <br />
-                        Cell : +92 326-8050300
+                        Cell : +92 326-8050300-4
+                        <br />
+                        Email: <a href="mailto:pimeccoordination2027@gmail.com">pimeccoordination2027@gmail.com</a>
                     </li>
                 </ol>
             </div>
@@ -235,8 +283,8 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
     </div>
 </div>
 
-<div class="row d-flex justify-content-center">
-    <img src="{{asset('images/icons/pimec-2027-logostrip.png')}}" style="width:80%; height:40%;"
+<div class="row d-flex justify-content-center" style="margin-top: 6px;">
+    <img src="{{asset('images/icons/pimec-2027-logostrip.png')}}" class="logostrip-class" style="width:80%; height:auto;"
         alt="Partners LOGO" />
 </div>
 <br />
