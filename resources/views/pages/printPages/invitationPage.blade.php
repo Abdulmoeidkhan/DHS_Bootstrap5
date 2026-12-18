@@ -338,7 +338,17 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
 <br class="print-hide-br" />
 
 </div>
+@php
+    $invFullName = $guest ? trim(($guest->first_Name ?? '') . ' ' . ($guest->last_Name ?? '')) : '';
+    $invRank = $renderRank ? trim($renderRank->ranks_name ?? '') : '';
+    $invCountry = trim($delegation->country ?? '');
+    $invInvitedBy = ($delegate && $delegate->invitedByDesignation) ? trim($delegate->invitedByDesignation->vips_designation ?? '') : '';
+    $invParts = array_filter([$invFullName, $invRank, $invCountry, $invInvitedBy], fn($v) => $v !== '');
+    $invFileTitle = preg_replace('/[\\\\\/:*?"<>|]+/', '_', implode('-', $invParts));
+@endphp
 <script>
+    document.title = @json($invFileTitle ?: 'DHS');
+
     function submitFunction(e, route) {
         e.preventDefault();
 
