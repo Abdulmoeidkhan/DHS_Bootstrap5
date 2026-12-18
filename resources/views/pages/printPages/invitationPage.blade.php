@@ -4,7 +4,7 @@
     @media print {
         @page {
             size: A4 portrait;
-            margin: 8mm 10mm;
+            margin: 12mm 14mm;
         }
 
         .btn-contain,
@@ -27,50 +27,58 @@
         }
 
         .container-fluid {
-            font-size: 12px;
-            line-height: 1.35;
+            font-size: 14.5px;
+            line-height: 1.55;
             font-family: Arial, Helvetica, sans-serif;
             text-align: justify;
         }
 
         .container-fluid h4 {
-            font-size: 15px !important;
-            margin-bottom: 3px !important;
+            font-size: 18px !important;
+            margin-bottom: 8px !important;
         }
 
         .container-fluid h5 {
-            font-size: 13px !important;
-            margin-bottom: 3px !important;
-        }
-
-        .container-fluid p,
-        .container-fluid ol {
+            font-size: 15.5px !important;
             margin-bottom: 6px !important;
         }
 
+        .container-fluid p {
+            margin-bottom: 12px !important;
+        }
+
+        .container-fluid ol {
+            margin-bottom: 12px !important;
+        }
+
+        .container-fluid ol li {
+            margin-bottom: 4px !important;
+        }
+
         .logo-class {
-            width: 110px !important;
-            height: 110px !important;
+            width: 150px !important;
+            height: 150px !important;
             object-fit: contain;
         }
 
         .qr-class {
-            width: 85px !important;
-            height: 85px !important;
+            width: 110px !important;
+            height: 110px !important;
         }
 
         .logostrip-class {
-            width: 75% !important;
-            max-height: 90px !important;
+            width: 85% !important;
+            max-height: 125px !important;
             height: auto !important;
             object-fit: contain;
+            margin-top: 14px !important;
         }
 
         .container-mine {
             display: flex;
             justify-content: space-around;
             text-align: center;
-            margin: 6px 0px;
+            margin: 10px 0px;
         }
     }
 
