@@ -4,7 +4,7 @@
     @media print {
         @page {
             size: A4 portrait;
-            margin: 12mm 14mm;
+            margin: 10mm 12mm;
         }
 
         .btn-contain,
@@ -27,58 +27,58 @@
         }
 
         .container-fluid {
-            font-size: 14.5px;
-            line-height: 1.55;
+            font-size: 13.5px;
+            line-height: 1.42;
             font-family: Arial, Helvetica, sans-serif;
             text-align: justify;
         }
 
         .container-fluid h4 {
-            font-size: 18px !important;
-            margin-bottom: 8px !important;
+            font-size: 16.5px !important;
+            margin-bottom: 5px !important;
         }
 
         .container-fluid h5 {
-            font-size: 15.5px !important;
-            margin-bottom: 6px !important;
-        }
-
-        .container-fluid p {
-            margin-bottom: 12px !important;
-        }
-
-        .container-fluid ol {
-            margin-bottom: 12px !important;
-        }
-
-        .container-fluid ol li {
+            font-size: 14.5px !important;
             margin-bottom: 4px !important;
         }
 
+        .container-fluid p {
+            margin-bottom: 8px !important;
+        }
+
+        .container-fluid ol {
+            margin-bottom: 8px !important;
+        }
+
+        .container-fluid ol li {
+            margin-bottom: 2px !important;
+        }
+
         .logo-class {
-            width: 150px !important;
-            height: 150px !important;
+            width: 135px !important;
+            height: 135px !important;
             object-fit: contain;
         }
 
         .qr-class {
-            width: 110px !important;
-            height: 110px !important;
+            width: 100px !important;
+            height: 100px !important;
         }
 
         .logostrip-class {
-            width: 85% !important;
-            max-height: 125px !important;
+            width: 80% !important;
+            max-height: 105px !important;
             height: auto !important;
             object-fit: contain;
-            margin-top: 14px !important;
+            margin-top: 8px !important;
         }
 
         .container-mine {
             display: flex;
             justify-content: space-around;
             text-align: center;
-            margin: 10px 0px;
+            margin: 6px 0px;
         }
     }
 
@@ -247,7 +247,7 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
     </div> --}}
 <div class="row">
     <div class="col-md-12">
-        <br />
+        <br class="print-hide-br" />
         <div style="display: flex; justify-content:space-evenly;">
             <div>
                 <ol>
