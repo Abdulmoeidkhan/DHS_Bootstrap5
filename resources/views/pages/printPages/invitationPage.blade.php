@@ -103,17 +103,17 @@
         }
 
         .logostrip-class {
-            width: 78% !important;
-            max-height: 110px !important;
+            width: 92% !important;
+            max-height: 130px !important;
             height: auto !important;
             object-fit: contain;
-            margin: 10px auto 0 auto !important;
+            margin: 14px auto 0 auto !important;
             display: block;
         }
 
         .contact-row {
-            padding: 0 2rem !important;
-            margin-top: 10px !important;
+            padding: 0 1.2rem !important;
+            margin-top: 14px !important;
         }
 
         .contact-row ol {
@@ -323,7 +323,7 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
                         <br />
                         Cell : +92 326-8050300-4
                         <br />
-                        Email: <a href="mailto:pimeccoordination2027@gmail.com">pimeccoordination2027@gmail.com</a>
+                        <span style="white-space: nowrap;">Email: <a href="mailto:pimeccoordination2027@gmail.com">pimeccoordination2027@gmail.com</a></span>
                     </li>
                 </ol>
             </div>
