@@ -37,20 +37,34 @@
             justify-content: space-between;
         }
 
+        .inv-header-row {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 20px;
+            padding: 0 2rem !important;
+            margin-bottom: 10px !important;
+        }
+
+        .inv-header-titles {
+            flex: 1;
+            text-align: center;
+        }
+
         .inv-title {
-            font-size: 18px !important;
+            font-size: 19px !important;
             font-weight: 700 !important;
             text-decoration: underline;
             text-align: center;
-            margin-top: 8px;
+            margin-top: 0;
         }
 
         .inv-subtitle {
             font-size: 13.5px !important;
             font-weight: 700 !important;
             text-align: center;
-            margin-top: 4px;
-            margin-bottom: 14px;
+            margin-top: 5px;
+            margin-bottom: 0;
         }
 
         .container-fluid h4 {
@@ -78,19 +92,19 @@
         }
 
         .logo-class {
-            width: 105px !important;
-            height: 105px !important;
+            width: 125px !important;
+            height: 125px !important;
             object-fit: contain;
         }
 
         .qr-class {
-            width: 115px !important;
-            height: 115px !important;
+            width: 125px !important;
+            height: 125px !important;
         }
 
         .logostrip-class {
-            width: 72% !important;
-            max-height: 95px !important;
+            width: 78% !important;
+            max-height: 110px !important;
             height: auto !important;
             object-fit: contain;
             margin: 10px auto 0 auto !important;
@@ -195,16 +209,18 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
     </div>
     <br class="print-hide-br" />
     <br class="print-hide-br" />
-    <div class="container-first-intro-child" style="padding: 0 2rem;">
+    <div class="container-first-intro-child inv-header-row" style="display: flex; align-items: center; gap: 20px; padding: 0 2rem; margin-bottom: 14px;">
         <div>
-            <img src="{{asset('images/icons/pimec-2027.png')}}" width="120px" height="120px" class="logo-class"
+            <img src="{{asset('images/icons/pimec-2027.png')}}" width="125px" height="125px" class="logo-class"
                 alt="Partners LOGO" />
         </div>
-        <div class="inv-title" style="font-weight: 700; text-decoration:underline; font-size: 18px; text-align:center; margin-top: 8px;">
-            ONLINE REGISTRATION OF OFFICIAL DELEGATION
-        </div>
-        <div class="inv-subtitle" style="font-weight: 700; font-size: 14px; text-align:center; margin-top: 4px; margin-bottom: 14px;">
-            PIMEC 2027 | 15–18 November 2027 | Karachi Expo Centre, Pakistan
+        <div class="inv-header-titles" style="flex: 1; text-align: center;">
+            <div class="inv-title" style="font-weight: 700; text-decoration:underline; font-size: 19px; text-align:center;">
+                ONLINE REGISTRATION OF OFFICIAL DELEGATION
+            </div>
+            <div class="inv-subtitle" style="font-weight: 700; font-size: 14px; text-align:center; margin-top: 5px;">
+                PIMEC 2027 | 15–18 November 2027 | Karachi Expo Centre, Pakistan
+            </div>
         </div>
     </div>
     <div class="row container-first-child">
