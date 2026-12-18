@@ -343,7 +343,7 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
     $invRank = $renderRank ? trim($renderRank->ranks_name ?? '') : '';
     $invCountry = trim($delegation->country ?? '');
     $invInvitedBy = ($delegate && $delegate->invitedByDesignation) ? trim($delegate->invitedByDesignation->vips_designation ?? '') : '';
-    $invParts = array_filter([$invFullName, $invRank, $invCountry, $invInvitedBy], fn($v) => $v !== '');
+    $invParts = array_filter([$invRank, $invFullName, $invCountry, $invInvitedBy], fn($v) => $v !== '');
     $invFileTitle = preg_replace('/[\\\\\/:*?"<>|]+/', '_', implode('-', $invParts));
 @endphp
 <script>
