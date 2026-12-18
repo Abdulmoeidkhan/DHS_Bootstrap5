@@ -4,7 +4,7 @@
     @media print {
         @page {
             size: A4 portrait;
-            margin: 10mm 12mm;
+            margin: 12mm 16mm;
         }
 
         .btn-contain,
@@ -28,57 +28,84 @@
 
         .container-fluid {
             font-size: 13.5px;
-            line-height: 1.42;
+            line-height: 1.48;
             font-family: Arial, Helvetica, sans-serif;
-            text-align: justify;
+            color: #000;
+            min-height: 270mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .inv-title {
+            font-size: 18px !important;
+            font-weight: 700 !important;
+            text-decoration: underline;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .inv-subtitle {
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            text-align: center;
+            margin-top: 4px;
+            margin-bottom: 14px;
         }
 
         .container-fluid h4 {
-            font-size: 16.5px !important;
-            margin-bottom: 5px !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            margin-bottom: 6px !important;
         }
 
         .container-fluid h5 {
-            font-size: 14.5px !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
             margin-bottom: 4px !important;
         }
 
         .container-fluid p {
-            margin-bottom: 8px !important;
+            margin-bottom: 10px !important;
         }
 
         .container-fluid ol {
-            margin-bottom: 8px !important;
+            margin-bottom: 10px !important;
         }
 
         .container-fluid ol li {
-            margin-bottom: 2px !important;
+            margin-bottom: 3px !important;
         }
 
         .logo-class {
-            width: 135px !important;
-            height: 135px !important;
+            width: 105px !important;
+            height: 105px !important;
             object-fit: contain;
         }
 
         .qr-class {
-            width: 100px !important;
-            height: 100px !important;
+            width: 115px !important;
+            height: 115px !important;
         }
 
         .logostrip-class {
-            width: 80% !important;
-            max-height: 105px !important;
+            width: 72% !important;
+            max-height: 95px !important;
             height: auto !important;
             object-fit: contain;
-            margin-top: 8px !important;
+            margin: 10px auto 0 auto !important;
+            display: block;
         }
 
-        .container-mine {
-            display: flex;
-            justify-content: space-around;
-            text-align: center;
-            margin: 6px 0px;
+        .contact-row {
+            padding: 0 2rem !important;
+            margin-top: 10px !important;
+        }
+
+        .contact-row ol {
+            padding-left: 0 !important;
+            margin-bottom: 0 !important;
+            list-style: none;
         }
     }
 
@@ -168,21 +195,18 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
     </div>
     <br class="print-hide-br" />
     <br class="print-hide-br" />
-    <div class="row container-first-intro-child" style="padding-left:2rem;">
-        <div class="col-lg-4 col-md-4 col-sm-12 d-flex align-items-center">
-            <img src="{{asset('images/icons/pimec-2027.png')}}" width="200px" height="200px" class="logo-class"
+    <div class="container-first-intro-child" style="padding: 0 2rem;">
+        <div>
+            <img src="{{asset('images/icons/pimec-2027.png')}}" width="120px" height="120px" class="logo-class"
                 alt="Partners LOGO" />
         </div>
-        <div class="col-lg-8 col-md-8 col-sm-12 d-flex flex-column justify-content-center align-items-center">
-            <div style="font-weight: 600; text-decoration:underline; font-size: 18px; text-align:center; padding-top: 20px;">
-                ONLINE REGISTRATION OF OFFICIAL DELEGATION
-            </div>
-            <div style="font-weight: 600; font-size: 14px; text-align:center; margin-top: 4px;">
-                PIMEC 2027 | 15–18 November 2027 | Karachi Expo Centre, Pakistan
-            </div>
+        <div class="inv-title" style="font-weight: 700; text-decoration:underline; font-size: 18px; text-align:center; margin-top: 8px;">
+            ONLINE REGISTRATION OF OFFICIAL DELEGATION
+        </div>
+        <div class="inv-subtitle" style="font-weight: 700; font-size: 14px; text-align:center; margin-top: 4px; margin-bottom: 14px;">
+            PIMEC 2027 | 15–18 November 2027 | Karachi Expo Centre, Pakistan
         </div>
     </div>
-    <br />
     <div class="row container-first-child">
         <div class="col-md-12 parent-print-program d-print-inline">
             <div>
@@ -248,7 +272,7 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
 <div class="row">
     <div class="col-md-12">
         <br class="print-hide-br" />
-        <div style="display: flex; justify-content:space-evenly;">
+        <div class="contact-row" style="display: flex; justify-content:space-between; padding: 0 2rem;">
             <div>
                 <ol>
                     <li class="list-group-item" style="text-decoration:underline; font-weight:900;">
@@ -291,11 +315,11 @@ $renderRank=\App\Models\Rank::where('ranks_uid',$guest->rank)->first();
     </div>
 </div>
 
-<div class="row d-flex justify-content-center" style="margin-top: 6px;">
-    <img src="{{asset('images/icons/pimec-2027-logostrip.png')}}" class="logostrip-class" style="width:80%; height:auto;"
+<div class="row d-flex justify-content-center" style="margin-top: 8px;">
+    <img src="{{asset('images/icons/pimec-2027-logostrip.png')}}" class="logostrip-class" style="width:72%; height:auto;"
         alt="Partners LOGO" />
 </div>
-<br />
+<br class="print-hide-br" />
 
 </div>
 <script>
